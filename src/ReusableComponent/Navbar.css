@@ -1,0 +1,31 @@
+.navbar-container{
+    background-color: #1f1f1f;
+    color: whitesmoke;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    padding: 0px 20px;
+    margin-bottom: 5px;
+}
+ul{
+    display: flex;
+    /* gap: 25px; */
+}
+ul li{
+    display: inline;
+    border-right: 1px solid #555555;
+}
+ul li:last-child{
+    border-right: none;
+}
+.link{
+    display: inline-block;
+    text-decoration: none;
+    color: #f2e1e1;
+    cursor: pointer;
+    padding: 15px 15px;
+}
+ul li:hover{
+    background-color: #0d78db;
+    transition: 0.8s;
+}
