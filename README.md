@@ -1,4 +1,5 @@
 # React + Vite
+Create a React + Vite project using ```npm create vite@latest my-react-app```.
 
 This template provides a minimal setup to get React working in Vite with HMR and some ESLint rules.
 
