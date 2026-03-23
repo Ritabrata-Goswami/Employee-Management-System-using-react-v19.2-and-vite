@@ -110,6 +110,7 @@ const Auth =({children})=>{
     }
     const Logout =()=>{
         localStorage.removeItem("UserInfo");
+        setFlag(false);
         navigation("/");
     }
 
