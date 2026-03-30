@@ -1,6 +1,8 @@
 # React + Vite
 Create a React + Vite project using ```npm create vite@latest my-react-app```.
 
+Vite is a development tool that makes the react development faster by starting the server instantly and display the DOM changes immediately.
+
 This template provides a minimal setup to get React working in Vite with HMR and some ESLint rules.
 
 Currently, two official plugins are available:
