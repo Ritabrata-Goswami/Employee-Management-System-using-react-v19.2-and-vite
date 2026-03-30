@@ -2,6 +2,7 @@ import React, { useState, useEffect, useContext, createContext } from 'react';
 import axios from 'axios';
 import Swal from 'sweetalert2';
 import { useNavigate, useSearchParams } from 'react-router-dom';
+import { useIdleTimer } from 'react-idle-timer';
 
 
 const authContext = createContext(); 
@@ -13,6 +14,29 @@ const Auth =({children})=>{
     const [getType, setType] = useState();
     const [getLoading, setLoading] =useState(false);
 
+    const Logout =()=>{
+        localStorage.removeItem("UserInfo");
+        setFlag(false);
+        navigation("/");
+    }
+    const OnIdle =() =>{
+        Swal.fire({
+            icon:"warning",
+            title:"Session Expired",
+            text:"You have been logged out due to inactivity. Please login again to continue.",
+            showCloseButton:true,
+            showCancelButton:false,
+            confirmButtonText:"OK",
+            confirmButtonColor:"#0d78db",
+        });
+        Logout();
+    }
+    useIdleTimer({
+        onIdle:OnIdle,
+        timeout: 5 * 60 * 1000,
+        promptTimeout: 0,
+        throttle: 500,
+    });
     useEffect(()=>{
         const getUserInfoObj = JSON.parse(localStorage.getItem("UserInfo")) ?? null;
         function getUserInfo(){
@@ -107,11 +131,6 @@ const Auth =({children})=>{
         }).finally(()=>{
             setLoading(false);
         });
-    }
-    const Logout =()=>{
-        localStorage.removeItem("UserInfo");
-        setFlag(false);
-        navigation("/");
     }
 
     const sendVal = {Login,Logout,getFlag,getRowId,getType,getLoading};
